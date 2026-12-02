@@ -1,0 +1,783 @@
+{
+ "about": "Все модели этого Mac и облачные, которыми пользуются каналы YT. Источник таблицы в README: правьте здесь, потом `python3 catalog.py`.",
+ "measured": "02.12.2026",
+ "models": [
+  {
+   "id": "drama-3",
+   "name": "Fish Audio Drama 3 — GGUF Q2_K (эксперты 8 бит)",
+   "kind": "voice",
+   "status": "main",
+   "runs": "local",
+   "use": "Клон голоса автора: русский и английский закадр; голоса не автора — по образцам VoiceDesign",
+   "used_by": [
+    "тревел",
+    "«Нейрослоп»",
+    "Ordinary Traps (stickman)",
+    "source-to-video",
+    "Промптозавр",
+    "чат: bin/drama-tts"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/drama-3-gguf"
+   ],
+   "license": {
+    "name": "Fish Audio Community License 1.0",
+    "url": "https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE"
+   },
+   "links": [
+    "https://huggingface.co/fishaudio/drama-3",
+    "https://huggingface.co/Jmica/Drama-3-GGUF",
+    "https://github.com/0xShug0/audio.cpp"
+   ],
+   "run": "~/Projects/YT/tts-models/bin/drama-tts --text \"…\" --out x.wav --ref <образец.wav> --seed N",
+   "memory": "14–17 ГБ из 24; выгружается после 10 мин простоя",
+   "speed": "≈17 с на фразу (проба 01.12.2026: 39 фраз за ~11 мин)",
+   "docs": "~/Projects/YT/tts-models/README.md",
+   "notes": [
+    "Слепое сравнение 09.11.2026, второй раунд — 1-е место: «очень похоже на меня и по интонации и по тембру» (tts-models/lab/2026-11-09-tts-compare).",
+    "Единственный из пяти проверенных движков, который отыгрывает ремарки [laugh] [sigh] [breath] [whisper] (whispering), а не читает их вслух (вслепую, 23.11.2026).",
+    "Знаки ударения перед озвучкой снимаются: без них 1 ошибка из 18, со знаками 4 (09.11.2026).",
+    "Английский закадр: русский образец автора даёт почти чистое произношение, английский — акцент (вслепую, 16.11.2026).",
+    "При нехватке памяти отвечает HTTP 503 busy_timeout — ставить фразы в очередь с паузой, общий сервер не перезапускать.",
+    "Лицензия: файл LICENSE — Community 1.0 (коммерческое использование при годовой выручке меньше 500 000 $, клон чужого голоса — только с согласия); метка на странице модели — research. Сборка GGUF — от Jmica.",
+    "Сервер — audio.cpp, собран из ветки drama-3-native под Metal (~/Projects/YT/tts-models/audiocpp)."
+   ],
+   "size_gb": 15.88
+  },
+  {
+   "id": "chatterbox",
+   "name": "Chatterbox Multilingual (Resemble AI)",
+   "kind": "voice",
+   "status": "spare",
+   "runs": "local",
+   "use": "Запасной движок клона (только явной правкой рецепта) и судья похожести голоса ve.pt",
+   "used_by": [
+    "рецепт клона tts-models/voice (clone.engine \"chatterbox\")",
+    "оценка похожести в пробах"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/chatterbox"
+   ],
+   "license": {
+    "name": "MIT",
+    "url": "https://huggingface.co/ResembleAI/chatterbox"
+   },
+   "links": [
+    "https://huggingface.co/ResembleAI/chatterbox"
+   ],
+   "run": "окружение ~/Projects/YT/tts-models/cbenv",
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/tts-models/README.md",
+   "notes": [
+    "Слепо 09.11.2026 — 4-е место из 6: «слишком ровная интонация и какие-то помехи».",
+    "Короткие английские фразы дописывает мусором в конце («Just one. Just…») — нужны пересдачи и обрезка (16.11.2026).",
+    "Ремарки [laugh] и т. п. читает вслух.",
+    "Похожесть по ve.pt у всех вариантов 0,77–0,83 — это шум, не довод (16.11.2026).",
+    "Для китайского текста тянет spacy_pkuseg: его модель spacy_ontonotes (90 МБ) лежит в ~/.pkuseg."
+   ],
+   "size_gb": 2.99
+  },
+  {
+   "id": "qwen3-tts-base",
+   "name": "Qwen3-TTS 12Hz 1.7B Base",
+   "kind": "voice",
+   "status": "niche",
+   "runs": "local",
+   "use": "Клоны голосов персонажей Промптозавра: Claude, Луна, гости, рассказчик, враги",
+   "used_by": [
+    "Промптозавр (tools/pz/qwen_say.py)"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/qwen3-tts-1.7b-base"
+   ],
+   "license": {
+    "name": "Apache-2.0",
+    "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+   },
+   "links": [
+    "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+   ],
+   "run": "~/Projects/YT/tts-models/qwenenv/bin/python tools/pz/qwen_say.py IN_JSON OUT_DIR (из папки Промптозавра)",
+   "memory": "одна загрузка на серию; модель уходит из памяти с концом процесса",
+   "speed": null,
+   "docs": "~/Projects/YT/promptozavr/tools/pz/qwen_say.py",
+   "notes": [
+    "Слепо 09.11.2026: первый раунд — 1-е место («идеально»), второй — 2-е после drama-3 («будто не хватило интонаций, слишком ровно»).",
+    "Плохо ставит русские ударения: вслепую 0 из 12, с апострофом 5 из 12; drama-3 на том же образце — 9 из 12 без знаков (25.11.2026).",
+    "Знак ударения U+0301 читает как «ю» («Луюна») — знаки снимать (qwen_text).",
+    "Ремарки читает вслух."
+   ],
+   "size_gb": 4.23
+  },
+  {
+   "id": "qwen3-tts-voicedesign",
+   "name": "Qwen3-TTS 12Hz 1.7B VoiceDesign",
+   "kind": "voice",
+   "status": "niche",
+   "runs": "local",
+   "use": "Придуманные голоса по описанию: образцы для drama-3 и голоса врагов Промптозавра",
+   "used_by": [
+    "Ordinary Traps (диктор bright)",
+    "проба «выживание» (deep)",
+    "Промптозавр (enemy_voice)"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/qwen3-tts-1.7b-voicedesign"
+   ],
+   "license": {
+    "name": "Apache-2.0",
+    "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+   },
+   "links": [
+    "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+   ],
+   "run": "окружение ~/Projects/YT/tts-models/qwenenv; готовые образцы — ~/Projects/YT/tts-models/voices/designed",
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/tts-models/voices/README.md",
+   "notes": [
+    "Готовые английские образцы: bright, british, deep, elder, radio, warm. bright — диктор Ordinary Traps, женские — для персонажей.",
+    "Подача задаётся словами в instruct («говорит шёпотом»), но голос придуманный, это не клон."
+   ],
+   "size_gb": 4.21
+  },
+  {
+   "id": "silero-tts",
+   "name": "Silero TTS v5 CIS base",
+   "kind": "voice",
+   "status": "niche",
+   "runs": "local",
+   "use": "Голоса персонажей игры anime",
+   "used_by": [
+    "игра anime"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/silero/v5_cis_base.pt"
+   ],
+   "license": {
+    "name": "CC BY-NC-SA 4.0 (репозиторий silero-models)",
+    "url": "https://github.com/snakers4/silero-models/blob/master/LICENSE"
+   },
+   "links": [
+    "https://github.com/snakers4/silero-models"
+   ],
+   "run": null,
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/tts-models/README.md",
+   "notes": [
+    "Ремарки читает вслух (23.11.2026)."
+   ],
+   "size_gb": 0.09
+  },
+  {
+   "id": "silero-stress",
+   "name": "silero-stress (ударения)",
+   "kind": "stress",
+   "status": "main",
+   "runs": "local",
+   "use": "Ударения в русском тексте — последний шаг цепочки, после правок автора и словаря",
+   "used_by": [
+    "все каналы с русским клоном через tts-models/stress"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/cbenv/lib/python3.11/site-packages/silero_stress/data/accentor.pt"
+   ],
+   "license": {
+    "name": "MIT",
+    "url": "https://github.com/snakers4/silero-stress"
+   },
+   "links": [
+    "https://github.com/snakers4/silero-stress"
+   ],
+   "run": "~/Projects/YT/tts-models/stress/stress_silero.py (окружение cbenv)",
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/tts-models/README.md",
+   "notes": [
+    "Порядок ударений: pronunciation.json автора → ручные U+0301 → словарь russian_text_stresser → Silero."
+   ],
+   "size_gb": 0.05
+  },
+  {
+   "id": "russian-text-stresser",
+   "name": "russian_text_stresser (словарь ударений из Викисловаря)",
+   "kind": "stress",
+   "status": "main",
+   "runs": "local",
+   "use": "Ударения и «ё» по словарю — шаг перед Silero",
+   "used_by": [
+    "tts-models/stress/stress_all.py"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/stresser"
+   ],
+   "license": {
+    "name": "AGPL-3.0 (репозиторий add-stress-to-epub)",
+    "url": "https://github.com/Vuizur/add-stress-to-epub"
+   },
+   "links": [
+    "https://github.com/Vuizur/add-stress-to-epub"
+   ],
+   "run": "окружение ~/Projects/YT/tts-models/rtsenv, cwd ~/Projects/YT/tts-models/stresser/data",
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/tts-models/README.md",
+   "notes": [
+    "Правки автора — только в ~/Projects/YT/tts-models/pronunciation.json, их читают все проекты."
+   ],
+   "size_gb": 1.47
+  },
+  {
+   "id": "parakeet",
+   "name": "NVIDIA Parakeet TDT 0.6B v3 (int8 ONNX, sherpa-onnx)",
+   "kind": "asr",
+   "status": "main",
+   "runs": "local",
+   "use": "Распознавание речи: субтитры, монтажные листы по словам, проверка дублей клона, сверка готового микса",
+   "used_by": [
+    "тревел",
+    "S0-VIT",
+    "«Нейрослоп»",
+    "Ordinary Traps",
+    "игра anime",
+    "source-to-video",
+    "навыки travel-episode, youtube-video, neuroslop-episode"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/parakeet-tdt-0.6b-v3"
+   ],
+   "license": {
+    "name": "CC-BY-4.0",
+    "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+   },
+   "links": [
+    "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+    "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"
+   ],
+   "run": "~/Projects/YT/tts-models/asr/parakeet.py (Python 3.9+, подгружать importlib)",
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/tts-models/README.md",
+   "notes": [
+    "Числа пишет цифрами («27», «1998»): сверка с текстом, где числа словами, даёт ложные провалы (проба 01.12.2026).",
+    "Весь трек одним куском распознаёт нестабильно — резать окнами по ~30 с.",
+    "«с ноготь» не распознал ни в одном из 6 дублей — такую фразу переписывать.",
+    "Копия модели из приложения OpenWhispr (~/.cache/openwhispr) — набор держит свою."
+   ],
+   "size_gb": 0.63
+  },
+  {
+   "id": "dpdfnet",
+   "name": "DPDFNet 48 кГц HR (ONNX)",
+   "kind": "audio",
+   "status": "niche",
+   "runs": "local",
+   "use": "Шумодав: отделяет голос от звука места в шумных живых клипах",
+   "used_by": [
+    "тревел (tools/tv/denoise.py)"
+   ],
+   "paths": [
+    "~/Projects/YT/tts-models/dpdfnet"
+   ],
+   "license": {
+    "name": "Apache-2.0 (карточка Ceva-IP/DPDFNet)",
+    "url": "https://huggingface.co/Ceva-IP/DPDFNet"
+   },
+   "links": [
+    "https://huggingface.co/Ceva-IP/DPDFNet",
+    "https://github.com/k2-fsa/sherpa-onnx/releases/tag/speech-enhancement-models"
+   ],
+   "run": "~/Projects/YT/tts-models/denoise/dpdfnet.py",
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/tts-models/README.md",
+   "notes": [
+    "Звук места подмешивается обратно на −12 дБ — принято автором на слух (11.11.2026).",
+    "Клип считается шумным, если голос громче звука места меньше чем на 12 дБ."
+   ],
+   "size_gb": 0.01
+  },
+  {
+   "id": "htdemucs",
+   "name": "HTDemucs (Demucs v4)",
+   "kind": "audio",
+   "status": "rare",
+   "runs": "local",
+   "use": "Разделение готового микса на голос и музыку с фоном",
+   "used_by": [
+    "проба дубляжа ep04 (tts-models/lab/2026-11-09-dub-ep04)"
+   ],
+   "paths": [
+    "~/.cache/huggingface/hub/models--adefossez--HTDemucs"
+   ],
+   "license": {
+    "name": "MIT (facebookresearch/demucs)",
+    "url": "https://github.com/facebookresearch/demucs"
+   },
+   "links": [
+    "https://huggingface.co/adefossez/HTDemucs",
+    "https://github.com/facebookresearch/demucs"
+   ],
+   "run": "окружение ~/Projects/YT/tts-models/demucsenv",
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Тревел, английская версия: сохранять уличный фон под английской речью через Demucs автор не стал (22.10.2026)."
+   ],
+   "size_gb": 0.08
+  },
+  {
+   "id": "klein",
+   "name": "FLUX.2 klein 4B (mflux, 8 бит)",
+   "kind": "image",
+   "status": "main",
+   "runs": "local",
+   "use": "Фоны и предметы для роликов",
+   "used_by": [
+    "Ordinary Traps (bg, prop)",
+    "«Нейрослоп» (паук в машине)",
+    "проба «выживание»"
+   ],
+   "paths": [
+    "~/.cache/huggingface/hub/models--mflux-community--flux2-klein-4b-mflux-q8"
+   ],
+   "license": {
+    "name": "Apache-2.0",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+   },
+   "links": [
+    "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+    "https://huggingface.co/mflux-community/flux2-klein-4b-mflux-q8",
+    "https://github.com/filipstrand/mflux"
+   ],
+   "run": "окружение ~/Projects/YT/image-models/mfluxenv; пакетно — Python API mflux (образец: neiroslop/spider-video-fable-5-2/project_spider_in_car/scripts/klein_batch.py)",
+   "memory": null,
+   "speed": "1536×864, 4 шага: 45–70 с на кадр; правка с опорным кадром ~80 с",
+   "docs": null,
+   "notes": [
+    "Людей и героя рисует с дефектами: в пробе 01.12.2026 у 5 из 10 кадров с героем — третья нога, лишний нос, фонарь из воротника, джинсы вместо ног-палочек. Автор: «подходит для фона». Героя ставить отдельным слоем.",
+    "Игнорирует запреты: «no leaves», «no other cars», «light off», «exactly one figure» — каждый кадр смотреть глазами.",
+    "Правка (edit) надёжно даёт второе состояние того же кадра (8 из 8), но меняет тон всего кадра — брать только область отличий.",
+    "Если файл уже есть, пишет <id>_1.png рядом — старый убирать заранее.",
+    "Не запускать вместе с drama-3: внахлёст рисовал 2–4 мин на кадр (01.12.2026)."
+   ],
+   "size_gb": 7.98
+  },
+  {
+   "id": "codex-image",
+   "name": "Codex — встроенная генерация картинок (gpt-image)",
+   "kind": "image",
+   "status": "main",
+   "runs": "cloud",
+   "use": "Позы и листы героев, предметы, обложки, правка по референсу",
+   "used_by": [
+    "Ordinary Traps (лист героя, позы)",
+    "S0-VIT (обложки, основной путь)",
+    "навыки codex-image, character-sheet-pipeline"
+   ],
+   "paths": [],
+   "license": {
+    "name": "подписка ChatGPT",
+    "url": null
+   },
+   "links": [],
+   "run": "навык codex-image",
+   "memory": null,
+   "speed": "в окне 01.12.2026 позы шли примерно по одной за 45 с",
+   "docs": "~/.claude/skills/codex-image/SKILL.md",
+   "notes": [
+    "За окно лимита 01.12.2026 (~18:00–22:20) вышло 28 картинок вместе с текстовыми заданиями — одно наблюдение, не норма.",
+    "Лимит в 5 часов общий со сценариями Codex.",
+    "Модель картинок выбрать нельзя: --model меняет только текстовую.",
+    "codex exec без «< /dev/null» зависает на «Reading additional input from stdin»."
+   ]
+  },
+  {
+   "id": "openai-gpt-image",
+   "name": "OpenAI gpt-image-2.6-sunburst (API по ключу)",
+   "kind": "image",
+   "status": "spare",
+   "runs": "cloud",
+   "use": "Запасной путь обложек S0-VIT; ИИ-реконструкции в тревеле",
+   "used_by": [
+    "S0-VIT (sv/covers.py --openai-model)",
+    "тревел (channel.json: openai_image_model)"
+   ],
+   "paths": [],
+   "license": {
+    "name": "платно, по токенам",
+    "url": null
+   },
+   "links": [],
+   "run": null,
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Платный ключ не тратить, пока работает Codex (навык codex-image)."
+   ]
+  },
+  {
+   "id": "ace-step",
+   "name": "ACE-Step 1.5 turbo (MLX)",
+   "kind": "sound",
+   "status": "main",
+   "runs": "local",
+   "use": "Музыка: подложки, темы, нарастания, дроны",
+   "used_by": [
+    "тревел",
+    "«Нейрослоп»",
+    "S0-VIT",
+    "Ordinary Traps",
+    "Промптозавр"
+   ],
+   "paths": [
+    "~/Projects/YT/music-models/ACE-Step-1.5/checkpoints"
+   ],
+   "license": {
+    "name": "MIT",
+    "url": "https://huggingface.co/ACE-Music/Ace-Step1.5"
+   },
+   "links": [
+    "https://huggingface.co/ACE-Music/Ace-Step1.5"
+   ],
+   "run": "cd ~/Projects/YT/music-models && ACE-Step-1.5/.venv/bin/python gen.py --caption \"…\" --sec 60 --seed 7 --out out/x.flac",
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/music-models/README.md",
+   "notes": [
+    "Только музыка: на «rain», «skittering» отвечает перкуссией с высотой тона (22.11.2026).",
+    "«no drums, no rhythm» игнорирует примерно в 2 случаях из 3 — помогает описание «sustained tremolo strings, cello drone».",
+    "Без ушей проверять спектрограммой: вертикальные линии — ритм, горизонтальные — тянущиеся тоны.",
+    "В checkpoints: turbo-модель 4,5 ГБ, LM 1.7B 3,5 ГБ, Qwen3-Embedding-0.6B 1,1 ГБ, VAE 0,3 ГБ."
+   ],
+   "size_gb": 9.4
+  },
+  {
+   "id": "stable-audio-sfx",
+   "name": "Stable Audio 3 Small SFX (MLX)",
+   "kind": "sound",
+   "status": "main",
+   "runs": "local",
+   "use": "Звуки и фоли: дождь, шаги, стуки, мотор, гром, свисты",
+   "used_by": [
+    "Ordinary Traps",
+    "проба «выживание»",
+    "любой канал через sfx.py"
+   ],
+   "paths": [
+    "~/.cache/huggingface/hub/models--stabilityai--stable-audio-3-optimized"
+   ],
+   "license": {
+    "name": "Stability AI Community License (+ Gemma Terms of Use — для t5gemma)",
+    "url": "https://huggingface.co/stabilityai/stable-audio-3-optimized/blob/main/LICENSE.md"
+   },
+   "links": [
+    "https://huggingface.co/stabilityai/stable-audio-3-optimized",
+    "https://github.com/Stability-AI/stable-audio-3",
+    "https://huggingface.co/stabilityai/stable-audio-3-optimized/blob/main/LICENSE_GEMMA.md"
+   ],
+   "run": "python3 ~/Projects/YT/music-models/sfx.py --prompt \"…\" --sec 8 --out x.wav  (пакетно: --jobs jobs.json)",
+   "memory": "≈1,6 ГБ",
+   "speed": "8 с звука ≈ 1 с",
+   "docs": "~/Projects/YT/music-models/README.md",
+   "notes": [
+    "Свисты по умолчанию гудят (93–96 % энергии ниже 150 Гц) — рабочий рецепт в music-models/README.",
+    "Отбор дублей без ушей: sfx.py --takes N --for РОЛЬ (клиппинг, гул, шип).",
+    "Лицензия весов — бесплатно, пока годовая выручка меньше 1 млн $ (music-models/README)."
+   ],
+   "size_gb": 1.79
+  },
+  {
+   "id": "claude",
+   "name": "Claude — Opus 5.5 и Fable 5.2 (Claude Code по подписке)",
+   "kind": "text",
+   "status": "main",
+   "runs": "cloud",
+   "use": "Агенты Студии и вкладок Projects Hub: этапы конвейеров, монтаж, код; тексты Промптозавра",
+   "used_by": [
+    "Студия",
+    "Projects Hub",
+    "Промптозавр (daily: claude-opus-5-5 из channel.json; pz/fable.py по умолчанию claude-fable-5-2)"
+   ],
+   "paths": [],
+   "license": {
+    "name": "подписка Claude",
+    "url": null
+   },
+   "links": [],
+   "run": "claude -p … (тихий запуск — алмаз claude-headless-quiet-run)",
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Закадровые сценарии роликов пишет не Claude, а Codex — решение автора 24.11.2026."
+   ]
+  },
+  {
+   "id": "codex-text",
+   "name": "Codex CLI — gpt-6.2-astra, рассуждение xhigh (подписка ChatGPT)",
+   "kind": "text",
+   "status": "main",
+   "runs": "cloud",
+   "use": "Сценарии роликов (закадр) всех каналов со сценариями",
+   "used_by": [
+    "все каналы со сценариями",
+    "картинки — см. Codex gpt-image"
+   ],
+   "paths": [],
+   "license": {
+    "name": "подписка ChatGPT",
+    "url": null
+   },
+   "links": [],
+   "run": "codex exec … < /dev/null",
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Решение автора 24.11.2026: сценарии Codex — «по-человечески и менее заумно».",
+    "Модель и уровень рассуждения — по умолчанию из ~/.codex/config.toml; конвейеры свою модель не передают (02.12.2026)."
+   ]
+  },
+  {
+   "id": "depth-anything-v2-small",
+   "name": "Depth Anything V2 Small",
+   "kind": "other",
+   "status": "rare",
+   "runs": "local",
+   "use": "Карта глубины по референсу для 3D-модели из картинки",
+   "used_by": [
+    "навык img2threejs (integrations/vision/reference_vision.py)"
+   ],
+   "paths": [
+    "~/.cache/huggingface/hub/models--depth-anything--Depth-Anything-V2-Small-hf"
+   ],
+   "license": {
+    "name": "Apache-2.0",
+    "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf"
+   },
+   "links": [
+    "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf"
+   ],
+   "run": null,
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [],
+   "size_gb": 0.09
+  },
+  {
+   "id": "flan-t5-base",
+   "name": "Google FLAN-T5 base",
+   "kind": "other",
+   "status": "idle",
+   "runs": "local",
+   "use": "Неизвестно",
+   "used_by": [],
+   "paths": [
+    "~/.cache/huggingface/hub/models--google--flan-t5-base"
+   ],
+   "license": {
+    "name": "Apache-2.0",
+    "url": "https://huggingface.co/google/flan-t5-base"
+   },
+   "links": [
+    "https://huggingface.co/google/flan-t5-base"
+   ],
+   "run": null,
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Ни проекты, ни навыки её не вызывают: поиск 02.12.2026 по ~/Projects, ~/.claude/skills и коду ACE-Step и Stable Audio. Удалять — только по решению автора."
+   ],
+   "size_gb": 0.93
+  },
+  {
+   "id": "qwythos-9b",
+   "name": "Qwythos 9B Claude-Mythos-5 1M (GGUF Q4_K_M + mmproj F16)",
+   "kind": "llm",
+   "status": "idle",
+   "runs": "local",
+   "use": "Локальная LLM в LM Studio",
+   "used_by": [],
+   "paths": [
+    "~/.lmstudio/models/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF"
+   ],
+   "license": {
+    "name": "Apache-2.0 (метка карточки)",
+    "url": "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF"
+   },
+   "links": [
+    "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF"
+   ],
+   "run": "LM Studio",
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Ни проекты, ни навыки её не вызывают (поиск 02.12.2026); Projects Hub только считает место под ~/.lmstudio/models."
+   ],
+   "size_gb": 6.1
+  },
+  {
+   "id": "gemma-4-e4b",
+   "name": "Gemma 4 E4B it (MLX, 4 бита)",
+   "kind": "llm",
+   "status": "idle",
+   "runs": "local",
+   "use": "Локальная LLM в LM Studio",
+   "used_by": [],
+   "paths": [
+    "~/.lmstudio/models/lmstudio-community/gemma-4-E4B-it-MLX-4bit"
+   ],
+   "license": {
+    "name": "Apache-2.0 (метка карточки)",
+    "url": "https://huggingface.co/lmstudio-community/gemma-4-E4B-it-MLX-4bit"
+   },
+   "links": [
+    "https://huggingface.co/lmstudio-community/gemma-4-E4B-it-MLX-4bit"
+   ],
+   "run": "LM Studio",
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Ни проекты, ни навыки её не вызывают (поиск 02.12.2026); Projects Hub только считает место под ~/.lmstudio/models."
+   ],
+   "size_gb": 6.39
+  },
+  {
+   "id": "auk",
+   "name": "Tencent AuK (речь: озвучка и правка записи)",
+   "kind": "voice",
+   "status": "watch",
+   "runs": "local",
+   "use": "Озвучка по образцу и по описанию, правка готовой речи (заменить слово, вдох, эмоция, шёпот, темп), шумодав, отделение голоса",
+   "used_by": [],
+   "paths": [],
+   "license": {
+    "name": "MIT; обязательный кодировщик Qwen2.5-Omni-3B — Qwen Research License",
+    "url": "https://huggingface.co/tencent/AuK"
+   },
+   "links": [
+    "https://huggingface.co/tencent/AuK",
+    "https://huggingface.co/tencent/AuK-Flash",
+    "https://huggingface.co/Qwen/Qwen2.5-Omni-3B",
+    "https://github.com/Tencent-Hunyuan/AuK",
+    "https://arxiv.org/abs/2609.08936"
+   ],
+   "run": null,
+   "memory": "на 24 ГБ — только --bits 8 --sequential (~6 ГБ по README); без сжатия 24 ГБ",
+   "speed": "базовая ~6 с работы на 1 с речи, Flash 0,6–1,8 (M4 Pro, README)",
+   "docs": null,
+   "notes": [
+    "Не установлена: автор отложил пробу 02.12.2026.",
+    "Языки — только китайский и английский (статья); русского нет. Звуков и музыки не делает — только речь.",
+    "Загрузка ~19 ГБ (AuK 6,8 + Qwen2.5-Omni-3B 12); на Mac — ветка feat/mlx-apple-silicon, перегонка в MLX до ~35 ГБ на диске, в итоге ~8,5 ГБ.",
+    "Prompt Enhancer и облачное распознавание отправляют данные наружу — не включать."
+   ]
+  },
+  {
+   "id": "fish-s2-pro",
+   "name": "Fish Audio S2-Pro (MLX, 8 бит)",
+   "kind": "voice",
+   "status": "retired",
+   "runs": "local",
+   "use": "Был клоном голоса до drama-3",
+   "used_by": [],
+   "paths": [],
+   "license": {
+    "name": "Fish Audio Research License (метка карточки)",
+    "url": "https://huggingface.co/fishaudio/s2-pro"
+   },
+   "links": [
+    "https://huggingface.co/fishaudio/s2-pro"
+   ],
+   "run": null,
+   "memory": null,
+   "speed": null,
+   "docs": "~/Projects/YT/studio/docs/2026-11-09-studio-part5-drama3-voice-design.md",
+   "notes": [
+    "Заменён drama-3 09.11.2026, веса удалены; алмаз fish-expressive-voice-workflow устарел.",
+    "Слепо 09.11.2026: первый раунд — 2-е место («почти нет пауз»), второй — 3-е («вообще плохой вариант»)."
+   ]
+  },
+  {
+   "id": "xtts-v2",
+   "name": "Coqui XTTS-v2",
+   "kind": "voice",
+   "status": "retired",
+   "runs": "local",
+   "use": "Проба клона голоса",
+   "used_by": [],
+   "paths": [],
+   "license": {
+    "name": "Coqui Public Model License",
+    "url": "https://huggingface.co/coqui/XTTS-v2"
+   },
+   "links": [
+    "https://huggingface.co/coqui/XTTS-v2"
+   ],
+   "run": null,
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Слепо 09.11.2026 — 6-е из 6: «Голос вообще не мой». Весов на диске нет."
+   ]
+  },
+  {
+   "id": "audio8",
+   "name": "Audio8-TTS-Realistic-Air",
+   "kind": "voice",
+   "status": "retired",
+   "runs": "local",
+   "use": "Проба клона голоса",
+   "used_by": [],
+   "paths": [],
+   "license": {
+    "name": "Apache-2.0",
+    "url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air"
+   },
+   "links": [
+    "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air"
+   ],
+   "run": null,
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Слепо 09.11.2026 — 3-е из 6: «не нравится восходящая интонация на всей длине. В остальном отлично». Весов на диске нет."
+   ]
+  },
+  {
+   "id": "qwen3-tts-customvoice",
+   "name": "Qwen3-TTS 12Hz 1.7B CustomVoice",
+   "kind": "voice",
+   "status": "retired",
+   "runs": "local",
+   "use": "Проба готовых голосов",
+   "used_by": [],
+   "paths": [],
+   "license": {
+    "name": "Apache-2.0",
+    "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+   },
+   "links": [
+    "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+   ],
+   "run": null,
+   "memory": null,
+   "speed": null,
+   "docs": null,
+   "notes": [
+    "Слепо 09.11.2026 — 5-е из 6: «слишком медленно. Голос не мой, но интонации отличные» (и «туконы» вместо «токенов»). Весов на диске нет."
+   ]
+  }
+ ]
+}
