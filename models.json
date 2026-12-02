@@ -5,6 +5,7 @@
   {
    "id": "drama-3",
    "name": "Fish Audio Drama 3 — GGUF Q2_K (эксперты 8 бит)",
+   "about": "Модель синтеза речи Fish Audio: клонирует голос по короткому образцу и слушается указаний подачи прямо в тексте — смех, вздох, шёпот, интонация. Оригинал — 35 млрд параметров (MoE, 3 млрд активных); у нас сжатая сборка GGUF, работает через audio.cpp.",
    "kind": "voice",
    "status": "main",
    "runs": "local",
@@ -47,6 +48,7 @@
   {
    "id": "chatterbox",
    "name": "Chatterbox Multilingual (Resemble AI)",
+   "about": "Многоязычная модель синтеза речи Resemble AI (0,5 млрд параметров), клонирует голос по образцу.",
    "kind": "voice",
    "status": "spare",
    "runs": "local",
@@ -81,6 +83,7 @@
   {
    "id": "qwen3-tts-base",
    "name": "Qwen3-TTS 12Hz 1.7B Base",
+   "about": "Модель синтеза речи Alibaba Qwen на 10 языках, включая русский; клонирует голос по образцу от 3 секунд.",
    "kind": "voice",
    "status": "niche",
    "runs": "local",
@@ -113,6 +116,7 @@
   {
    "id": "qwen3-tts-voicedesign",
    "name": "Qwen3-TTS 12Hz 1.7B VoiceDesign",
+   "about": "Та же Qwen3-TTS, но голос не клонирует, а придумывает по текстовому описанию («низкий голос радиоведущего»).",
    "kind": "voice",
    "status": "niche",
    "runs": "local",
@@ -145,6 +149,7 @@
   {
    "id": "silero-tts",
    "name": "Silero TTS v5 CIS base",
+   "about": "Лёгкая модель синтеза речи Silero для русского и языков СНГ с готовыми дикторами, без клонирования; ударения ждёт расставленными в тексте.",
    "kind": "voice",
    "status": "niche",
    "runs": "local",
@@ -174,6 +179,7 @@
   {
    "id": "silero-stress",
    "name": "silero-stress (ударения)",
+   "about": "Маленькая модель Silero, расставляет ударения в русском тексте.",
    "kind": "stress",
    "status": "main",
    "runs": "local",
@@ -203,6 +209,7 @@
   {
    "id": "russian-text-stresser",
    "name": "russian_text_stresser (словарь ударений из Викисловаря)",
+   "about": "Словарь ударений из Викисловаря с грамматическим разбором: ставит ударения и «ё» в русском тексте.",
    "kind": "stress",
    "status": "main",
    "runs": "local",
@@ -232,6 +239,7 @@
   {
    "id": "parakeet",
    "name": "NVIDIA Parakeet TDT 0.6B v3 (int8 ONNX, sherpa-onnx)",
+   "about": "Модель распознавания речи NVIDIA (600 млн параметров, 25 европейских языков, язык определяет сама): текст с пунктуацией и временем каждого слова.",
    "kind": "asr",
    "status": "main",
    "runs": "local",
@@ -271,6 +279,7 @@
   {
    "id": "dpdfnet",
    "name": "DPDFNet 48 кГц HR (ONNX)",
+   "about": "Шумодав реального времени от Ceva: отделяет речь от шума в одноканальной записи (развитие DeepFilterNet2).",
    "kind": "audio",
    "status": "niche",
    "runs": "local",
@@ -302,6 +311,7 @@
   {
    "id": "htdemucs",
    "name": "HTDemucs (Demucs v4)",
+   "about": "Модель Meta для разделения музыки на дорожки: голос, барабаны, бас и остальное.",
    "kind": "audio",
    "status": "rare",
    "runs": "local",
@@ -332,6 +342,7 @@
   {
    "id": "klein",
    "name": "FLUX.2 klein 4B (mflux, 8 бит)",
+   "about": "Модель картинок Black Forest Labs на 4 млрд параметров: рисует по описанию и правит картинку по опорным кадрам. У нас — 8-битная сборка mflux для Mac.",
    "kind": "image",
    "status": "main",
    "runs": "local",
@@ -369,6 +380,7 @@
   {
    "id": "codex-image",
    "name": "Codex — встроенная генерация картинок (gpt-image)",
+   "about": "Генератор картинок OpenAI (gpt-image), встроенный в Codex CLI; работает по подписке ChatGPT, без оплаты за картинку.",
    "kind": "image",
    "status": "main",
    "runs": "cloud",
@@ -398,6 +410,7 @@
   {
    "id": "openai-gpt-image",
    "name": "OpenAI gpt-image-2.6-sunburst (API по ключу)",
+   "about": "Модель картинок OpenAI через платный API: рисует и правит картинки по описанию.",
    "kind": "image",
    "status": "spare",
    "runs": "cloud",
@@ -423,6 +436,7 @@
   {
    "id": "ace-step",
    "name": "ACE-Step 1.5 turbo (MLX)",
+   "about": "Открытая модель генерации музыки: по текстовому описанию делает трек, в том числе с вокалом и текстом песни. По карточке модели музыку можно использовать коммерчески.",
    "kind": "sound",
    "status": "main",
    "runs": "local",
@@ -459,6 +473,7 @@
   {
    "id": "stable-audio-sfx",
    "name": "Stable Audio 3 Small SFX (MLX)",
+   "about": "Маленькая модель Stability AI из семейства Stable Audio 3, обученная на звуковых эффектах: делает звук нужной длины по описанию и умеет перегенерировать кусок.",
    "kind": "sound",
    "status": "main",
    "runs": "local",
@@ -494,6 +509,7 @@
   {
    "id": "claude",
    "name": "Claude — Opus 5.5 и Fable 5.2 (Claude Code по подписке)",
+   "about": "Языковые модели Anthropic. В Claude Code работают агентами: читают и пишут файлы, запускают команды.",
    "kind": "text",
    "status": "main",
    "runs": "cloud",
@@ -520,6 +536,7 @@
   {
    "id": "codex-text",
    "name": "Codex CLI — gpt-6.2-astra, рассуждение xhigh (подписка ChatGPT)",
+   "about": "Языковая модель OpenAI в Codex CLI — агенте для кода и текстов, по подписке ChatGPT.",
    "kind": "text",
    "status": "main",
    "runs": "cloud",
@@ -546,6 +563,7 @@
   {
    "id": "depth-anything-v2-small",
    "name": "Depth Anything V2 Small",
+   "about": "Модель оценки глубины: по одной фотографии строит карту, что ближе, а что дальше.",
    "kind": "other",
    "status": "rare",
    "runs": "local",
@@ -573,6 +591,7 @@
   {
    "id": "flan-t5-base",
    "name": "Google FLAN-T5 base",
+   "about": "Небольшая текстовая модель Google (≈250 млн параметров): T5, дообученная выполнять текстовые задания — перевести, пересказать, ответить. Часто служит «переводчиком» запроса внутри генераторов звука и картинок.",
    "kind": "other",
    "status": "idle",
    "runs": "local",
@@ -600,6 +619,7 @@
   {
    "id": "qwythos-9b",
    "name": "Qwythos 9B Claude-Mythos-5 1M (GGUF Q4_K_M + mmproj F16)",
+   "about": "Модель Empero на основе Qwen3.5-9B, дообученная на рассуждениях Claude Mythos и Fable.",
    "kind": "llm",
    "status": "idle",
    "runs": "local",
@@ -627,6 +647,7 @@
   {
    "id": "gemma-4-e4b",
    "name": "Gemma 4 E4B it (MLX, 4 бита)",
+   "about": "Небольшая модель Google Gemma 4 (вариант E4B), сжатая до 4 бит под Apple Silicon: чат по тексту и картинкам.",
    "kind": "llm",
    "status": "idle",
    "runs": "local",
@@ -654,6 +675,7 @@
   {
    "id": "auk",
    "name": "Tencent AuK (речь: озвучка и правка записи)",
+   "about": "Модель Tencent (1,5 млрд параметров) для синтеза и правки речи по текстовым указаниям: озвучка, замена слова в записи, смена эмоции, шумодав, отделение голоса.",
    "kind": "voice",
    "status": "watch",
    "runs": "local",
@@ -685,6 +707,7 @@
   {
    "id": "fish-s2-pro",
    "name": "Fish Audio S2-Pro (MLX, 8 бит)",
+   "about": "Предыдущая модель синтеза речи Fish Audio: 80+ языков, управление интонацией и эмоцией прямо в тексте.",
    "kind": "voice",
    "status": "retired",
    "runs": "local",
@@ -710,6 +733,7 @@
   {
    "id": "xtts-v2",
    "name": "Coqui XTTS-v2",
+   "about": "Модель синтеза речи Coqui: клон голоса по 6-секундному образцу, 17 языков.",
    "kind": "voice",
    "status": "retired",
    "runs": "local",
@@ -734,6 +758,7 @@
   {
    "id": "audio8",
    "name": "Audio8-TTS-Realistic-Air",
+   "about": "Компактная модель синтеза речи Edge0 (0,6 млрд параметров) с клонированием голоса.",
    "kind": "voice",
    "status": "retired",
    "runs": "local",
@@ -758,6 +783,7 @@
   {
    "id": "qwen3-tts-customvoice",
    "name": "Qwen3-TTS 12Hz 1.7B CustomVoice",
+   "about": "Вариант Qwen3-TTS с 9 готовыми голосами, подачей которых управляют текстовыми указаниями.",
    "kind": "voice",
    "status": "retired",
    "runs": "local",

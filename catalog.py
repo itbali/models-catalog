@@ -68,21 +68,22 @@ def cell(s):
 
 
 def table(rows):
-    out = ["| Модель | Для чего | Статус | Где | Размер | Лицензия | Ссылки |", "|---|---|---|---|---|---|---|"]
+    out = ["| Модель | Что это | Для чего у нас | Статус | Размер | Ссылки |", "|---|---|---|---|---|---|"]
     for m in rows:
-        lic = m["license"]
-        lic_s = f"[{lic['name']}]({lic['url']})" if lic.get("url") else lic["name"]
-        where = "облако" if m["runs"] == "cloud" else (f"`{short(m['paths'][0])}`" if m["paths"] else "нет на диске")
         links = " · ".join(f"[{label(u)}]({u})" for u in m["links"]) or "—"
-        out.append(f"| [{cell(m['name'])}](#{m['id']}) | {cell(m['use'])} | {STATUS[m['status']]} | {where} | "
-                   f"{gb(m.get('size_gb')) if m['runs'] == 'local' and m['paths'] else '—'} | {cell(lic_s)} | {links} |")
+        size = gb(m.get("size_gb")) if m["runs"] == "local" and m["paths"] else ("облако" if m["runs"] == "cloud" else "—")
+        out.append(f"| [{cell(m['name'])}](#{m['id']}) | {cell(m['about'])} | {cell(m['use'])} | {STATUS[m['status']]} | "
+                   f"{size} | {links} |")
     return out
 
 
 def notes(m):
     out = [f'<a id="{m["id"]}"></a>', f"### {m['name']}", ""]
-    for title, val in (("Для чего", m["use"]), ("Кто берёт", ", ".join(m["used_by"]) or None),
-                       ("Где", ", ".join(f"`{p}`" for p in m["paths"]) or None), ("Запуск", m.get("run") and f"`{m['run']}`"),
+    lic = m["license"]
+    for title, val in (("Что это", m["about"]), ("Для чего у нас", m["use"]), ("Кто берёт", ", ".join(m["used_by"]) or None),
+                       ("Где", ", ".join(f"`{p}`" for p in m["paths"]) or ("облако" if m["runs"] == "cloud" else None)),
+                       ("Лицензия", f"[{lic['name']}]({lic['url']})" if lic.get("url") else lic["name"]),
+                       ("Запуск", m.get("run") and f"`{m['run']}`"),
                        ("Память", m.get("memory")), ("Скорость", m.get("speed")), ("Подробнее", m.get("docs") and f"`{m['docs']}`")):
         if val:
             out.append(f"- **{title}:** {val}")
