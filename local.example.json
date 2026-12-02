@@ -1,0 +1,12 @@
+{
+ "drama-3": {
+  "paths": [
+   "~/models/drama-3-gguf"
+  ]
+ },
+ "klein": {
+  "paths": [
+   "~/.cache/huggingface/hub/models--mflux-community--flux2-klein-4b-mflux-q8"
+  ]
+ }
+}
