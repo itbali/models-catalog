@@ -71,7 +71,7 @@ def table(rows):
     out = ["| Модель | Что это | Для чего у нас | Статус | Размер | Ссылки |", "|---|---|---|---|---|---|"]
     for m in rows:
         links = " · ".join(f"[{label(u)}]({u})" for u in m["links"]) or "—"
-        size = gb(m.get("size_gb")) if m["runs"] == "local" and m["paths"] else ("облако" if m["runs"] == "cloud" else "—")
+        size = gb(m.get("size_gb")) if m["runs"] == "local" and m["paths"] else "—"
         out.append(f"| [{cell(m['name'])}](#{m['id']}) | {cell(m['about'])} | {cell(m['use'])} | {STATUS[m['status']]} | "
                    f"{size} | {links} |")
     return out
@@ -81,10 +81,8 @@ def notes(m):
     out = [f'<a id="{m["id"]}"></a>', f"### {m['name']}", ""]
     lic = m["license"]
     for title, val in (("Что это", m["about"]), ("Для чего у нас", m["use"]), ("Кто берёт", ", ".join(m["used_by"]) or None),
-                       ("Где", ", ".join(f"`{p}`" for p in m["paths"]) or ("облако" if m["runs"] == "cloud" else None)),
                        ("Лицензия", f"[{lic['name']}]({lic['url']})" if lic.get("url") else lic["name"]),
-                       ("Запуск", m.get("run") and f"`{m['run']}`"),
-                       ("Память", m.get("memory")), ("Скорость", m.get("speed")), ("Подробнее", m.get("docs") and f"`{m['docs']}`")):
+                       ("Память", m.get("memory")), ("Скорость", m.get("speed"))):
         if val:
             out.append(f"- **{title}:** {val}")
     out += [f"- {n}" for n in m["notes"]]
